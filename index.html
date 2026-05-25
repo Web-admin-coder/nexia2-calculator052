@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexia 2 Calculator</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;color:white;background:#050816}
+    .page{min-height:100vh;padding:18px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .page:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#000 10%,rgba(0,0,0,.72),rgba(7,89,133,.7)),url('https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=1600&auto=format&fit=crop');background-size:cover;background-position:center}
+    .wrap{position:relative;z-index:2;width:100%;max-width:1000px}
+    h1{text-align:center;font-size:clamp(34px,6vw,72px);margin:0 0 10px;font-weight:900;text-shadow:0 8px 25px #000}
+    .sub{text-align:center;color:#d4d4d8;margin-bottom:22px}
+    .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+    .card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:22px;backdrop-filter:blur(18px);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+    .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+    button{border:0;border-radius:16px;padding:14px;font-size:16px;font-weight:800;cursor:pointer}
+    .mode{background:rgba(0,0,0,.35);color:white;border:1px solid rgba(255,255,255,.16)}
+    .active{background:linear-gradient(90deg,#22c55e,#06b6d4);color:#001014}
+    label{display:block;margin:12px 0;color:#ddd}
+    .input{display:flex;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);border-radius:16px;overflow:hidden;margin-top:7px}
+    input{width:100%;background:transparent;border:0;color:white;font-size:20px;padding:14px;outline:0}
+    .unit{padding:15px;color:#aaa}.reset{width:100%;background:white;color:black;margin-top:12px}
+    .result{display:grid;gap:12px}.box{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:18px;display:flex;justify-content:space-between;align-items:center}
+    .box span{color:#cbd5e1}.box b{font-size:28px}footer{text-align:center;color:#94a3b8;margin-top:18px}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.card{padding:18px}.box b{font-size:24px}}
+  </style>
+</head>
+<body>
+  <div class="page"><div class="wrap">
+    <h1>Nexia 2 Calculator</h1><div class="sub">223AQX13 • Газ / Бензин шығынын есептеу</div>
+    <div class="grid"><div class="card">
+      <h2>Шығын есептеу</h2>
+      <div class="modes"><button id="gasBtn" class="mode active" onclick="setMode('gas')">Газ LPG</button><button id="benzinBtn" class="mode" onclick="setMode('benzin')">Бензин</button></div>
+      <label>Жүрілген қашықтық<div class="input"><input id="distance" value="114.7" oninput="calc()"><div class="unit">км</div></div></label>
+      <label>Құйылған отын<div class="input"><input id="fuel" value="18.25" oninput="calc()"><div class="unit">л</div></div></label>
+      <label>1 литр бағасы<div class="input"><input id="price" value="107" oninput="calc()"><div class="unit">₸</div></div></label>
+      <button class="reset" onclick="resetAll()">Қайта қою</button>
+    </div><div class="card">
+      <h2>Нәтиже</h2><div class="result">
+        <div class="box"><span>100 км шығын</span><b id="r100">0 л</b></div>
+        <div class="box"><span>1 км құны</span><b id="r1km">0 ₸</b></div>
+        <div class="box"><span>100 км құны</span><b id="r100km">0 ₸</b></div>
+        <div class="box"><span>Жалпы кеткен ақша</span><b id="rtotal">0 ₸</b></div>
+      </div>
+    </div></div><footer>Формула: литр ÷ км × 100</footer>
+  </div></div>
+<script>
+let mode='gas';
+function num(id){return parseFloat(document.getElementById(id).value.replace(',','.'))||0}
+function setMode(m){mode=m;gasBtn.classList.toggle('active',m==='gas');benzinBtn.classList.toggle('active',m==='benzin');price.value=m==='gas'?'107':'205';calc()}
+function calc(){const d=num('distance'),f=num('fuel'),p=num('price');if(!d||!f)return;const l100=f/d*100,total=f*p,c1=total/d,c100=l100*p;r100.textContent=l100.toFixed(2)+' л';r1km.textContent=c1.toFixed(1)+' ₸';r100km.textContent=c100.toFixed(0)+' ₸';rtotal.textContent=total.toFixed(0)+' ₸'}
+function resetAll(){distance.value='114.7';fuel.value='18.25';price.value=mode==='gas'?'107':'205';calc()} calc();
+</script>
+</body>
+</html>
